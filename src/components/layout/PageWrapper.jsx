@@ -13,7 +13,7 @@ const PAGE_LABELS = {
 
 export default function PageWrapper({ children, fullWidth = false }) {
     const { pathname } = useLocation();
-    const title = PAGE_LABELS[pathname] || (pathname.startsWith('/factory/') ? 'Facility profile' : 'Godavari Atlas');
+    const title = PAGE_LABELS[pathname] || (pathname.startsWith('/factory/') ? 'Facility profile' : 'Godavari Basin Industries Atlas');
 
     if (fullWidth) return <div>{children}</div>;
 

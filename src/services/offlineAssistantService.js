@@ -22,12 +22,12 @@ export async function sendChatMessage(history, newUserMessage) {
     
     // 1. Greet / Introductions
     if (msg.match(/^(hi|hello|hey|greetings)/)) {
-        return "Hello! I am the Offline Smart Assistant for the Godavari Atlas. How can I help you explore the data today?";
+        return "Hello! I am the Offline Smart Assistant for the Godavari Basin Industries Atlas. How can I help you explore the data today?";
     }
 
     // 2. Project Context
     if (msg.includes("what is this") || msg.includes("about this project") || msg.includes("atlas")) {
-        return "**The Godavari Atlas** is an academic flagship project developed by CSIR-NEERI & IIT Hyderabad for the Ministry of Jal Shakti and NRCD. \n\nWe map industrial assets against environmental indicators across the Godavari River Basin to identify areas needing intervention under the National River Conservation Plan.";
+        return "**The Godavari Basin Industries Atlas** is an academic flagship project developed by CSIR-NEERI & IIT Hyderabad for the Ministry of Jal Shakti and NRCD. \n\nWe map industrial assets against environmental indicators across the Godavari River Basin to identify areas needing intervention under the National River Conservation Plan.";
     }
 
     // Load Data

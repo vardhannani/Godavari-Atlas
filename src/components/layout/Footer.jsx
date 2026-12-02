@@ -29,7 +29,7 @@ export default function Footer() {
 
                     <div className="md:col-span-5">
                         <p className="font-display text-body font-semibold tracking-tight text-ink">
-                            Godavari Basin Atlas
+                            Godavari Basin Industries Atlas
                         </p>
                         <p className="mt-3 max-w-sm text-dense leading-relaxed text-ink-muted">
                             Environmental register for the Godavari River Basin —{' '}
@@ -77,7 +77,7 @@ export default function Footer() {
 
                 <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-sheet-rule2 pt-6 sm:flex-row">
                     <p className="text-tick text-ink-muted">
-                        © {new Date().getFullYear()} Godavari Basin Environmental Registry · research &amp; policy use
+                        © {new Date().getFullYear()} Godavari Basin Industries Atlas · research &amp; policy use
                     </p>
                     <div className="flex gap-5">
                         {['Privacy policy', 'Terms of use', 'Accessibility'].map(label => (

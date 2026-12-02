@@ -10,8 +10,7 @@ function Brand() {
                 <Activity size={21} strokeWidth={2.2} />
             </span>
             <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate font-display text-body font-semibold tracking-tight text-ink">Godavari Atlas</span>
-                <span className="mt-1 truncate text-tick tracking-[.16em] text-ink-muted font-medium">Basin register</span>
+                <span className="font-display text-body font-semibold leading-[1.25] tracking-tight text-ink">Godavari Basin Industries Atlas</span>
             </span>
         </NavLink>
     );

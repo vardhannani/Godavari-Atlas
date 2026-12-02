@@ -26,7 +26,7 @@ function header(doc, title, subtitle) {
     doc.setTextColor(...LOGO_COLOR);
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
-    doc.text('// GODAVARI BASIN ATLAS', 10, 9);
+    doc.text('// GODAVARI BASIN INDUSTRIES ATLAS', 10, 9);
     doc.setTextColor(...TEXT_MAIN);
     doc.setFontSize(13);
     doc.text(title, 10, 17);
@@ -48,7 +48,7 @@ function footer(doc) {
     doc.rect(0, H - 10, W, 10, 'F');
     doc.setTextColor(...TEXT_MUTED);
     doc.setFontSize(6.5);
-    doc.text('Godavari Basin Digital Atlas — Confidential Government Document — Data: CPCB 2022–2023', W / 2, H - 4, { align: 'center' });
+    doc.text('Godavari Basin Industries Atlas — Confidential Government Document — Data: CPCB 2022–2023', W / 2, H - 4, { align: 'center' });
     doc.text(`Page ${doc.internal.getCurrentPageInfo().pageNumber}`, W - 8, H - 4, { align: 'right' });
 }
 

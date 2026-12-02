@@ -6,7 +6,7 @@
    components use the text-color utility as a border token. */
 .border-ink { border-color: var(--rule) !important; }
 
-/* Godavari Atlas — dark environmental intelligence dashboard */
+/* Godavari Basin Industries Atlas — dark environmental intelligence dashboard */
 
 @layer base {
     /* ── COLOUR ───────────────────────────────────────────────────────────

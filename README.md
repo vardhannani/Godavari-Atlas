@@ -1,4 +1,4 @@
-# Godavari Basin Pollution & Industrial Atlas
+# Godavari Basin Industries Atlas
 
 A geospatial register of industrial point sources across the Godavari River
 catchment — 1,465 km, 7 states, 312,812 km² — plotted against the hydrological

@@ -39,7 +39,7 @@ export default function AboutPage() {
             <ScrollReveal className="page-heading mb-2">
                 <p className="text-tick text-accent">Methodology</p>
                 <h1 className="font-display font-semibold text-ink">About & resources</h1>
-                <p className="text-ink-muted text-body">Data architecture and source veracity of the Godavari Basin Atlas.</p>
+                <p className="text-ink-muted text-body">Data architecture and source veracity of the Godavari Basin Industries Atlas.</p>
             </ScrollReveal>
 
             {/* Project context */}

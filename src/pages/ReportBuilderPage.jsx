@@ -51,7 +51,7 @@ export default function ReportBuilderPage() {
             district: null,
             category: selectedCat !== 'All' ? selectedCat : null,
             factories: filtered,
-            generatedBy: preparedBy || 'Godavari Atlas System',
+            generatedBy: preparedBy || 'Godavari Basin Industries Atlas',
         });
         setGenerating(false);
     };
@@ -173,7 +173,7 @@ export default function ReportBuilderPage() {
                                 <div className="flex items-center gap-2 mb-2">
                                     <div className="w-1 h-8 bg-accent rounded" />
                                     <div>
-                                        <p className="text-tick text-accent">Godavari Basin Atlas</p>
+                                        <p className="text-tick text-accent">Godavari Basin Industries Atlas</p>
                                         <p className="text-tick text-ink font-bold">Ministry Environmental Report</p>
                                     </div>
                                 </div>
