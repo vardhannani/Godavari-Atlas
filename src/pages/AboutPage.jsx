@@ -21,6 +21,7 @@ const METHODOLOGY = [
 
 const REFS = [
     { key: 'CPCB (2022–23)',        val: 'National Water Monitoring Programme (NWMP) — Priority I–V Polluted River Stretches.', url: 'https://cpcb.nic.in/namp-data/' },
+    { key: 'CPCB OCMMS',            val: 'Online Continuous Monitoring System — live industry-wise effluent and emission dashboard.', url: 'https://ocmms.nic.in/OCMMS_NEW/deshboardIndType.jsp' },
     { key: 'NRCD / Jal Shakti',     val: 'National River Conservation Directorate — River Rejuvenation Programme.', url: 'https://jalshakti-dowr.gov.in/nrcp' },
     { key: 'MPCB / TSPCB / APPCB', val: 'State PCB Annual Inventories of Grossly Polluting Industries (GPI).', url: 'https://tspcb.cgg.gov.in/' },
     { key: 'MoEF&CC Parivesh',      val: 'Environmental Clearance submissions and compliance reports.', url: 'https://parivesh.nic.in/' },
@@ -52,11 +53,33 @@ export default function AboutPage() {
                         {[
                             { label: 'Developed By', val: 'CSIR-NEERI & IIT Hyderabad' },
                             { label: 'Guidance',     val: 'NRCD · Ministry of Jal Shakti' },
-                            { label: 'Dataset',      val: 'Active · CPCB 2022–2023' },
+                            {
+                                label: 'Dataset',
+                                val: 'Active · CPCB 2022–2023',
+                                links: [
+                                    { label: 'CPCB OCMMS', url: 'https://ocmms.nic.in/OCMMS_NEW/deshboardIndType.jsp' },
+                                    { label: 'CPCB NWMP',  url: 'https://cpcb.nic.in/namp-data/' },
+                                ],
+                            },
                         ].map(item => (
                             <div key={item.label} className="bg-sheet-sunk border border-sheet-rule2 rounded p-3">
                                 <p className="text-tick text-ink-muted mb-1 font-medium">{item.label}</p>
                                 <p className="text-tick text-accent">{item.val}</p>
+                                {item.links && (
+                                    <div className="mt-2 flex flex-col gap-1 border-t border-sheet-rule pt-2">
+                                        {item.links.map(link => (
+                                            <a
+                                                key={link.url}
+                                                href={link.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-tick text-accent hover:text-accent-hover flex items-center gap-1 w-fit"
+                                            >
+                                                {link.label} <ExternalLink size={9} />
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
