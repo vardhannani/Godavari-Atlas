@@ -1,3 +1,5 @@
+// `source` on each entry is a key into src/data/sources.js, so every figure
+// shown on the overview can be traced to the body that published it.
 export const OVERVIEW_CONFIG = {
     quickLinks: [
         { label: 'Explore Interactive Map', to: '/map', primary: true },
@@ -14,8 +16,8 @@ export const OVERVIEW_CONFIG = {
         { label: 'Monitored Rivers', value: 7, icon: 'MapPin', color: 'teal' }
     ],
     highlights: [
-        { title: 'Priority-I Stretches', value: 'Manair & Godavari Confluence', sub: 'Critical BOD Levels > 30mg/L', severity: 'critical' },
-        { title: 'Major Deficit', value: 'Nasik Municipal STP', sub: 'Gap of 150 MLD Untreated Sewage', severity: 'critical' },
-        { title: 'Regulatory Action', value: '14 Units Suspended', sub: 'Under NGT Direction via CPCB', severity: 'alert' }
+        { title: 'Priority-I Stretches', value: 'Manair & Godavari Confluence', sub: 'Critical BOD Levels > 30mg/L', severity: 'critical', source: 'cpcbNwmp' },
+        { title: 'Major Deficit', value: 'Nasik Municipal STP', sub: 'Gap of 150 MLD Untreated Sewage', severity: 'critical', source: 'mpcb' },
+        { title: 'Regulatory Action', value: '14 Units Suspended', sub: 'Under NGT Direction via CPCB', severity: 'alert', source: 'ngt' }
     ]
 };

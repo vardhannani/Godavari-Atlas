@@ -6,6 +6,7 @@ import { generateFactoryPDF } from '../utils/pdfReport';
 import { useCompare } from '../context/CompareContext';
 import { loadIndustries } from '../data/industryStore';
 import CategoryChip from '../components/shared/CategoryChip';
+import { SOURCES } from '../data/sources';
 
 function RecordSection({ title, children }) {
     return (
@@ -27,11 +28,15 @@ function DataRow({ label, value, mono = false }) {
     );
 }
 
-const SOURCES = [
-    { label: 'CPCB database', url: 'https://cpcb.nic.in/namp-data/' },
-    { label: 'Parivesh (MoEF)', url: 'https://parivesh.nic.in/' },
-    { label: 'India-WRIS', url: 'https://indiawris.gov.in/wris/' },
-    { label: 'NGT orders', url: 'https://www.greentribunal.gov.in/' },
+// Drawn from the central registry rather than redeclared here, so a URL change
+// lands in one place. This page previously held its own SOURCES array, which
+// shadowed the registry name and duplicated four of its entries.
+const RECORD_SOURCES = [
+    SOURCES.cpcbNwmp,
+    SOURCES.cpcbOcmms,
+    SOURCES.parivesh,
+    SOURCES.wris,
+    SOURCES.ngt,
 ];
 
 export default function FactoryDetailPage() {
@@ -140,8 +145,9 @@ export default function FactoryDetailPage() {
                     <RecordSection title="Data sources">
                         <p className="mb-4 text-dense leading-relaxed text-ink-muted">Source links are provided for reference; facility-level verification may vary by record.</p>
                         <div className="flex flex-wrap gap-2">
-                            {SOURCES.map(source => (
-                                <a key={source.label} href={source.url} target="_blank" rel="noopener noreferrer"
+                            {RECORD_SOURCES.map(source => (
+                                <a key={source.id} href={source.url} target="_blank" rel="noopener noreferrer"
+                                   title={source.title}
                                    className="quiet-button inline-flex items-center gap-1.5 px-2.5 py-1.5 text-tick">
                                     {source.label}<ExternalLink size={11} />
                                 </a>

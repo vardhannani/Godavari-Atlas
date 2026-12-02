@@ -1,24 +1,50 @@
+import { SOURCES } from '../../data/sources';
+import Cite from '../shared/Cite';
+
+/**
+ * Critical metrics.
+ *
+ * Each statement carries its issuing authority as a link, and the reference
+ * list at the foot is now clickable rather than three lines of prose naming
+ * bodies the reader has no way to reach.
+ */
 const FACTS = [
     {
         title: 'Primary sources',
         items: [
-            { label: 'Untreated sewage', desc: 'Domestic wastewater forms a large share of the load. Urban centres discharge to the Godavari without adequate treatment.' },
-            { label: 'Industrial effluent', desc: 'Chemical manufacturing, pharmaceuticals and power generation contribute toxic chemicals and heavy metals to specific stretches.' },
+            {
+                label: 'Untreated sewage',
+                desc: 'Domestic wastewater forms a large share of the load. Urban centres discharge to the Godavari without adequate treatment.',
+                source: SOURCES.cpcbNwmp,
+            },
+            {
+                label: 'Industrial effluent',
+                desc: 'Chemical manufacturing, pharmaceuticals and power generation contribute toxic chemicals and heavy metals to specific stretches.',
+                source: SOURCES.cpcbOcmms,
+            },
         ],
     },
     {
         title: 'Quality indicators',
         items: [
-            { label: 'BOD and DO', desc: 'Several stretches show biochemical oxygen demand above 30 mg/L and dissolved oxygen below 2 mg/L, compromising aquatic life.' },
-            { label: 'Heavy metals', desc: 'Pb, Cd, Hg and Cr(VI) detected downstream of industrial zones and urban areas (CSIR-NEERI, 2023).' },
+            {
+                label: 'BOD and DO',
+                desc: 'Several stretches show biochemical oxygen demand above 30 mg/L and dissolved oxygen below 2 mg/L, compromising aquatic life.',
+                source: SOURCES.cpcbNwmp,
+            },
+            {
+                label: 'Heavy metals',
+                desc: 'Pb, Cd, Hg and Cr(VI) detected downstream of industrial zones and urban areas.',
+                source: SOURCES.neeri,
+            },
         ],
     },
 ];
 
 const REFS = [
-    'CPCB — Godavari stretches classified Priority I on BOD parameters.',
-    'NGT — directives against unchecked industrial and municipal discharge in MH and TG stretches.',
-    'CSIR-NEERI & IIT Hyderabad — heavy metal concentrations and physico-chemical degradation studies.',
+    { source: SOURCES.cpcbNwmp, note: 'Godavari stretches classified Priority I on BOD parameters.' },
+    { source: SOURCES.ngt,      note: 'Directions against unchecked industrial and municipal discharge in Maharashtra and Telangana stretches.' },
+    { source: SOURCES.neeri,    note: 'Heavy metal concentrations and physico-chemical degradation studies.' },
 ];
 
 export default function PollutionFacts() {
@@ -36,7 +62,10 @@ export default function PollutionFacts() {
                         {section.items.map(item => (
                             <div key={item.label} className="border-l-2 border-sheet-rule2 pl-4">
                                 <p className="mb-1 font-display text-body font-semibold text-ink">{item.label}</p>
-                                <p className="max-w-[52ch] text-dense leading-relaxed text-ink-muted">{item.desc}</p>
+                                <p className="max-w-[52ch] text-dense leading-relaxed text-ink-muted">
+                                    {item.desc}{' '}
+                                    <Cite source={item.source} />
+                                </p>
                             </div>
                         ))}
                     </div>
@@ -47,9 +76,11 @@ export default function PollutionFacts() {
                 <p className="figure-label mb-3">References</p>
                 <ol className="flex flex-col gap-2">
                     {REFS.map((r, i) => (
-                        <li key={r} className="flex gap-3 text-dense leading-relaxed text-ink-muted">
+                        <li key={r.source.id} className="flex gap-3 text-dense leading-relaxed text-ink-muted">
                             <span className="num text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
-                            {r}
+                            <span>
+                                <Cite source={r.source} /> — {r.note}
+                            </span>
                         </li>
                     ))}
                 </ol>

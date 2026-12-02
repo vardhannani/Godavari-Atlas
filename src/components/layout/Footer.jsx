@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { TOTAL_FACILITIES, TOTAL_STATES, TOTAL_DISTRICTS, DATA_VINTAGE } from '../../data/datasetStats';
+import { SOURCES } from '../../data/sources';
 
 const NAV = [
     { to: '/',          label: 'Overview' },
@@ -10,11 +11,14 @@ const NAV = [
     { to: '/about',     label: 'Methodology & sources' },
 ];
 
-const SOURCES = [
-    'National River Conservation Directorate (NRCD)',
-    'CSIR-NEERI & IIT Hyderabad',
-    'Central Pollution Control Board (CPCB)',
-    'India-WRIS / CWC / ISRO',
+// Linked rather than named, so a reader can reach the issuing body from any
+// page. Definitions live in src/data/sources.js.
+const FOOTER_SOURCES = [
+    SOURCES.nrcd,
+    SOURCES.cpcbNwmp,
+    SOURCES.cpcbOcmms,
+    SOURCES.neeri,
+    SOURCES.wris,
 ];
 
 export default function Footer() {
@@ -54,8 +58,18 @@ export default function Footer() {
                     <div className="md:col-span-4">
                         <p className="tick mb-4">Sources</p>
                         <ul className="flex flex-col gap-2.5">
-                            {SOURCES.map(s => (
-                                <li key={s} className="text-dense leading-snug text-ink-muted">{s}</li>
+                            {FOOTER_SOURCES.map(src => (
+                                <li key={src.id} className="text-dense leading-snug text-ink-muted">
+                                    <a
+                                        href={src.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title={src.title}
+                                        className="transition-colors hover:text-ink"
+                                    >
+                                        {src.title.split(' — ')[0]}
+                                    </a>
+                                </li>
                             ))}
                         </ul>
                     </div>
