@@ -6,6 +6,7 @@ import { ALL_CATEGORIES } from '../../hooks/useFactoryFilter';
 
 const LAYER_OPTIONS = [
     { key: 'river',    label: 'Rivers & water' },
+    { key: 'network',  label: 'Stream network' },
     { key: 'subbasin', label: 'Sub-basins' },
     { key: 'district', label: 'Districts' },
     { key: 'dam',      label: 'Dams & barrages' },

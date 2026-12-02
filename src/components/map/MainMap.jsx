@@ -227,6 +227,22 @@ function riverStyle(feature) {
     };
 }
 
+/**
+ * The full stream network — 2,618 watercourses.
+ *
+ * Only 61 carry a Strahler-style order in the source (rilcode 1–3); the other
+ * 2,557 are unclassified minor streams. Ordered reaches reuse the named-river
+ * hierarchy so the two layers agree, and the unclassified remainder is drawn as
+ * a hairline so it reads as texture rather than competing with the main stem.
+ */
+function networkStyle(feature) {
+    const order = feature.properties?.order;
+    if (order === 1 || order === 2 || order === 3) {
+        return { color: RIVER_COLORS[order], weight: RIVER_WEIGHTS[order] * 0.75, opacity: 0.75 };
+    }
+    return { color: MAP.riverMinor, weight: 0.55, opacity: 0.4 };
+}
+
 function subbasinStyle() {
     return { color: MAP.subbasinLine, weight: 1, fillColor: MAP.subbasinFill, fillOpacity: 0.18, dashArray: '4 3' };
 }
@@ -330,11 +346,18 @@ export default function MainMap({ layers, filteredFactories, center, zoom, activ
     const [riversData,   setRiversData]   = useState(null);
     const [subbasinsData,setSubbasinsData]= useState(null);
     const [districtsData,setDistrictsData]= useState(null);
+    const [networkData,  setNetworkData]  = useState(null);
 
     // Refs prevent duplicate fetches without stale-closure bugs
     const riversFetched   = useRef(false);
     const subbasinsFetched= useRef(false);
     const districtsFetched= useRef(false);
+    const networkFetched  = useRef(false);
+
+    // 159k vertices across 2,618 features. Leaflet's default SVG renderer makes
+    // a DOM node per feature and pans at a crawl; a canvas renderer draws the
+    // whole layer in one pass.
+    const networkRenderer = useMemo(() => L.canvas({ padding: 0.5 }), []);
 
     useEffect(() => {
         fetch(asset('data/pollution_stretch.geojson'))
@@ -352,6 +375,16 @@ export default function MainMap({ layers, filteredFactories, center, zoom, activ
                 .catch(err => { riversFetched.current = false; console.error('Error loading rivers:', err); });
         }
     }, [layers.river]);
+
+    useEffect(() => {
+        if (layers.network && !networkFetched.current) {
+            networkFetched.current = true;
+            fetch(asset('data/geo/river_network.json'))
+                .then(r => r.json())
+                .then(setNetworkData)
+                .catch(err => { networkFetched.current = false; console.error('Error loading river network:', err); });
+        }
+    }, [layers.network]);
 
     useEffect(() => {
         if (layers.subbasin && !subbasinsFetched.current) {
@@ -396,6 +429,17 @@ export default function MainMap({ layers, filteredFactories, center, zoom, activ
                 maxNativeZoom={16}
                 maxZoom={19}
             />
+
+            {/* 0. Full stream network — drawn first so the named rivers sit on top */}
+            {layers.network && networkData && (
+                <GeoJSON
+                    key="river-network"
+                    data={networkData}
+                    style={networkStyle}
+                    renderer={networkRenderer}
+                    interactive={false}
+                />
+            )}
 
             {/* 1. Rivers */}
             {layers.river && riversData && (

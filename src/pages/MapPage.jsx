@@ -18,8 +18,8 @@ export default function MapPage() {
 
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [layers, setLayers] = useState({
-        river: true, subbasin: false, district: false, dam: true, ind: true,
-        heatmap: false, ghat: true, stp: true,
+        river: true, network: false, subbasin: false, district: false, dam: true,
+        ind: true, heatmap: false, ghat: true, stp: true,
     });
     const [mapView, setMapView] = useState({ center: [18.5, 79.5], zoom: 6 });
     const [activeFactory, setActiveFactory] = useState(null);

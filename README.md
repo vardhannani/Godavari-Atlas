@@ -95,6 +95,7 @@ src/
 public/data/
   industries/          ← per-state facility JSON
   geo/                 ← rivers, sub-basins, districts (fetched on layer toggle)
+                         plus river_network.json — 2,618 watercourses
   pollution_stretch.geojson  ← NWMP monitoring stations
 ```
 
@@ -111,6 +112,26 @@ instead, so rendering the hero or footer doesn't pull 33 MB. **If the JSON under
 
 Points sharing a coordinate to three decimals are nudged apart so dense clusters
 split on zoom instead of stacking into one unreadable marker.
+
+## Regenerating the river network layer
+
+`public/data/geo/river_network.json` is derived, not hand-maintained. The source
+is an India-WRIS export (`Rivers_within_subbasin.geojson`, ~79 MB, 2,618
+watercourses, 1.54 M vertices) whose coordinates are **EPSG:7755 — WGS 84 /
+India NSF LCC** in metres, not lat/lng.
+
+```bash
+node scripts/build-river-network.mjs <source.geojson> 0.0005 --write
+```
+
+That reprojects to WGS84, simplifies with Ramer–Douglas–Peucker at the given
+tolerance in degrees, rounds to 4 decimals and keeps only the properties the map
+uses. At 0.0005° (~56 m) it removes 89.7% of vertices for a 3.1 MB file, 877 KB
+over the wire. Drop `--write` to compare tolerances without emitting anything.
+
+The layer is off by default and fetched only when toggled on, and it draws
+through a Leaflet canvas renderer — the default SVG renderer makes a DOM node
+per feature and pans at a crawl at this density.
 
 ## Known gaps
 

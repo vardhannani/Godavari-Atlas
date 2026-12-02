@@ -65,6 +65,10 @@ export default function MapLegend() {
                         <Row swatch={<span className="h-[2px] w-5" style={{ background: MAP.riverMajor }} />} label="Major tributary" />
                         <Row swatch={<span className="h-px w-5" style={{ background: MAP.riverMinor }} />} label="Minor tributary" />
                         <Row
+                            swatch={<span className="h-px w-5" style={{ background: MAP.riverMinor, opacity: 0.4 }} />}
+                            label="Minor stream"
+                        />
+                        <Row
                             swatch={<span className="h-3 w-4 border border-dashed" style={{ borderColor: MAP.subbasinLine, background: MAP.subbasinFill + '66' }} />}
                             label="Sub-basin"
                         />
