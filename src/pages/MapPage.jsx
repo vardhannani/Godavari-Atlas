@@ -22,6 +22,9 @@ export default function MapPage() {
         ind: true, heatmap: false, ghat: true, stp: true,
     });
     const [mapView, setMapView] = useState({ center: [18.5, 79.5], zoom: 6 });
+    // Dark canvas is the working view; imagery is for checking what is actually
+    // on the ground around a facility.
+    const [basemap, setBasemap] = useState('dark');
     const [activeFactory, setActiveFactory] = useState(null);
 
     const toggleLayer = useCallback(key => setLayers(prev => ({ ...prev, [key]: !prev[key] })), []);
@@ -63,12 +66,31 @@ export default function MapPage() {
                     </p>
                 </div>
 
-                <button
-                    onClick={handleDownload}
-                    className="flex items-center gap-2 border border-sheet-rule2 px-3 py-1 text-tick text-ink-muted transition-colors hover:border-ink hover:text-ink font-medium"
-                >
-                    <Download size={13} /> <span className="hidden sm:inline">Export map</span>
-                </button>
+                <div className="flex items-center gap-2">
+                    <div className="flex overflow-hidden rounded-md border border-sheet-rule2" role="group" aria-label="Base layer">
+                        {[['dark', 'Map'], ['satellite', 'Satellite']].map(([key, label]) => (
+                            <button
+                                key={key}
+                                onClick={() => setBasemap(key)}
+                                aria-pressed={basemap === key}
+                                className={`px-3 py-1 text-tick font-medium transition-colors ${
+                                    basemap === key
+                                        ? 'bg-accent text-white'
+                                        : 'text-ink-muted hover:text-ink'
+                                }`}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <button
+                        onClick={handleDownload}
+                        className="flex items-center gap-2 border border-sheet-rule2 px-3 py-1 text-tick text-ink-muted transition-colors hover:border-ink hover:text-ink font-medium"
+                    >
+                        <Download size={13} /> <span className="hidden sm:inline">Export map</span>
+                    </button>
+                </div>
             </div>
 
             <div className="relative flex flex-1 overflow-hidden">
@@ -112,6 +134,7 @@ export default function MapPage() {
                         filteredFactories={filteredItems}
                         center={mapView.center}
                         zoom={mapView.zoom}
+                        basemap={basemap}
                         activeFactory={activeFactory}
                         onSelectFactory={handleSelectFactory}
                         setActiveFactory={setActiveFactory}

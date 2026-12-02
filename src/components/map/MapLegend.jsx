@@ -65,12 +65,16 @@ export default function MapLegend() {
                         <Row swatch={<span className="h-[2px] w-5" style={{ background: MAP.riverMajor }} />} label="Major tributary" />
                         <Row swatch={<span className="h-px w-5" style={{ background: MAP.riverMinor }} />} label="Minor tributary" />
                         <Row
-                            swatch={<span className="h-px w-5" style={{ background: MAP.riverMinor, opacity: 0.4 }} />}
+                            swatch={<span className="h-px w-5" style={{ background: MAP.stream, opacity: 0.8 }} />}
                             label="Minor stream"
                         />
                         <Row
                             swatch={<span className="h-3 w-4 border border-dashed" style={{ borderColor: MAP.subbasinLine, background: MAP.subbasinFill + '66' }} />}
                             label="Sub-basin"
+                        />
+                        <Row
+                            swatch={<span className="h-px w-5 border-t border-dashed" style={{ borderColor: MAP.districtLine }} />}
+                            label="District boundary"
                         />
                     </Group>
 
@@ -78,10 +82,6 @@ export default function MapLegend() {
                         <Row swatch={<span className="h-2.5 w-2.5" style={{ background: MAP.dam }} />} label="Dam or barrage" />
                         <Row swatch={<span className="h-2.5 w-2.5 rounded-full" style={{ background: MAP.stp }} />} label="Treatment plant" />
                         <Row swatch={<span className="text-dense leading-none" style={{ color: MAP.ghat }}>✦</span>} label="Sacred ghat" />
-                        <Row
-                            swatch={<span className="h-2.5 w-2.5 rounded-full border border-white" style={{ background: MAP.monitor }} />}
-                            label="Monitoring station"
-                        />
                     </Group>
 
                     <p className="border-t border-sheet-rule pt-3 text-tick leading-relaxed text-ink-muted">

@@ -142,8 +142,15 @@ export const MAP = {
     riverMinor:    '#6BB5D8',
     subbasinLine:  '#3A6090',
     subbasinFill:  '#1A3060',
-    districtLine:  '#506080',
-    districtHover: '#06B6D4',
+    // Districts are drawn in red so administrative boundaries never read as
+    // part of the water network. This is deliberately a warmer, duller red than
+    // CATEGORY.Red, which encodes pollution class — a boundary line must not
+    // look like a Red-category reading.
+    districtLine:  '#D4564A',
+    districtHover: '#FF7A6E',
+    // The fine stream network. Lighter than riverMinor so 2,557 hairlines stay
+    // legible against the dark basemap without competing with the main stem.
+    stream:        '#7FC9E8',
     dam:           '#3498DB',
     stp:           '#2ECC71',
     ghat:          '#D4A843',

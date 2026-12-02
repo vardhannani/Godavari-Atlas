@@ -59,6 +59,23 @@ const CAT_COLORS = { ...CATEGORY, 'Unclassified': CATEGORY_UNKNOWN };
 
 const getCatColor = categoryColor;
 
+/**
+ * Base layers. Dark grey canvas is the working default — it lets the CPCB
+ * colours carry the signal. Imagery is for checking what is actually on the
+ * ground around a facility, and carries no labels of its own, so a place-name
+ * overlay is drawn on top of it.
+ */
+const BASEMAPS = {
+    dark: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        attribution: '&copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, METI, NRCAN, GEBCO, NOAA, iPC',
+    },
+    satellite: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attribution: '&copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+    },
+};
+
 // ─── Map view updater ─────────────────────────────────────────────────────────
 // MapContainer already honours the initial center/zoom, so flying on mount is
 // both redundant and unsafe: before Leaflet has measured its container the fly
@@ -240,7 +257,7 @@ function networkStyle(feature) {
     if (order === 1 || order === 2 || order === 3) {
         return { color: RIVER_COLORS[order], weight: RIVER_WEIGHTS[order] * 0.75, opacity: 0.75 };
     }
-    return { color: MAP.riverMinor, weight: 0.55, opacity: 0.4 };
+    return { color: MAP.stream, weight: 1, opacity: 0.8 };
 }
 
 function subbasinStyle() {
@@ -248,7 +265,7 @@ function subbasinStyle() {
 }
 
 function districtStyle() {
-    return { color: MAP.districtLine, weight: 0.7, fillColor: 'transparent', fillOpacity: 0, dashArray: '2 4' };
+    return { color: MAP.districtLine, weight: 1.1, fillColor: 'transparent', fillOpacity: 0, dashArray: '3 4' };
 }
 
 function onEachDistrict(feature, layer) {
@@ -269,7 +286,7 @@ function onEachDistrict(feature, layer) {
         layer.on({
             mouseover: (e) => {
                 const l = e.target;
-                l.setStyle({ weight: 2.5, fillOpacity: 0.2, color: MAP.districtHover });
+                l.setStyle({ weight: 2.5, fillOpacity: 0.08, color: MAP.districtHover });
                 l.bringToFront();
             },
             mouseout: (e) => {
@@ -337,12 +354,11 @@ function NativeCluster({ factories, onSelectFactory }) {
 }
 
 // ─── Main Component ────────────────────────────────────────────────────────────
-export default function MainMap({ layers, filteredFactories, center, zoom, activeFactory, onSelectFactory, setActiveFactory }) {
+export default function MainMap({ layers, filteredFactories, center, zoom, activeFactory, onSelectFactory, setActiveFactory, basemap = 'dark' }) {
     const damIcon  = makeDamIcon();
     const ghatIcon = makeGhatIcon();
     const stpIcon  = makeStpIcon();
 
-    const [stretchData,  setStretchData]  = useState(null);
     const [riversData,   setRiversData]   = useState(null);
     const [subbasinsData,setSubbasinsData]= useState(null);
     const [districtsData,setDistrictsData]= useState(null);
@@ -358,13 +374,6 @@ export default function MainMap({ layers, filteredFactories, center, zoom, activ
     // a DOM node per feature and pans at a crawl; a canvas renderer draws the
     // whole layer in one pass.
     const networkRenderer = useMemo(() => L.canvas({ padding: 0.5 }), []);
-
-    useEffect(() => {
-        fetch(asset('data/pollution_stretch.geojson'))
-            .then(r => r.json())
-            .then(setStretchData)
-            .catch(err => console.error('Error loading pollution stretch:', err));
-    }, []);
 
     useEffect(() => {
         if (layers.river && !riversFetched.current) {
@@ -419,13 +428,24 @@ export default function MainMap({ layers, filteredFactories, center, zoom, activ
             markerZoomAnimation={true}
             fadeAnimation={true}
         >
+            {basemap === 'satellite' && (
+                <TileLayer
+                    key="imagery-labels"
+                    url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+                    maxNativeZoom={16}
+                    maxZoom={19}
+                    pane="shadowPane"
+                />
+            )}
+
             <SizeGuard />
             <ViewUpdater center={center || [18.5, 79.5]} zoom={zoom || 6} />
 
             {/* Base tile layer */}
             <TileLayer
-                url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-                attribution='&copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, METI, NRCAN, GEBCO, NOAA, iPC'
+                key={basemap}
+                url={BASEMAPS[basemap]?.url || BASEMAPS.dark.url}
+                attribution={BASEMAPS[basemap]?.attribution || BASEMAPS.dark.attribution}
                 maxNativeZoom={16}
                 maxZoom={19}
             />
@@ -468,38 +488,6 @@ export default function MainMap({ layers, filteredFactories, center, zoom, activ
                     onEachFeature={onEachDistrict}
                 />
             )}
-
-            {/* Pollution Stretch GeoJSON Points (Always visible or toggleable, let's make it always visible like ghats if river is visible, or just standalone. Let's make it standalone always visible for now) */}
-            {stretchData && stretchData.features.map((feat, i) => {
-                const coords = feat.geometry.coordinates;
-                const props = feat.properties;
-                return (
-                    <CircleMarker
-                        key={`stretch-main-${i}`}
-                        center={[coords[1], coords[0]]}
-                        radius={6}
-                        color="#fff"
-                        fillColor={MAP.monitor}
-                        fillOpacity={1}
-                        weight={1.5}
-                        className="animate-pulse"
-                    >
-                        <Tooltip direction="top" >
-                            <strong className="mb-1 block text-dense" style={{color: MAP.monitor}}>{props['sampling stations']} (Monitoring Node)</strong>
-                            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-tick">
-                                <span style={{color: PLATE.muted}}>pH Level:</span>
-                                <span className="font-mono" style={{color: PLATE.ink}}>{props.pH}</span>
-                                <span style={{color: PLATE.muted}}>BOD (mg/L):</span>
-                                <span className="font-mono" style={{color: CATEGORY.Red}}>{props.BOD}</span>
-                                <span style={{color: PLATE.muted}}>COD (mg/L):</span>
-                                <span className="font-mono" style={{color: CATEGORY.Orange}}>{props.COD}</span>
-                                <span style={{color: PLATE.muted}}>DO (mg/L):</span>
-                                <span className="font-mono" style={{color: CATEGORY.Blue}}>{props.DO}</span>
-                            </div>
-                        </Tooltip>
-                    </CircleMarker>
-                );
-            })}
 
             {/* 4. Dams */}
             {layers.dam && (
